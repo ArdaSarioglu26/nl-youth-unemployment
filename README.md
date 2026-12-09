@@ -13,6 +13,23 @@ How do young people (ages 15–24) in Newfoundland and Labrador (NL) fare in the
 
 ![NL unemployment by age](charts/2_nl_youth_vs_core_age.png)
 
+## Power BI dashboard
+
+The same findings are also built as a one-page Power BI dashboard (`nl_youth_dashboard.pbix`). The four cards show 2025 values, and they match the Python results above.
+
+![Power BI dashboard](charts/3_powerbi_dashboard.png)
+
+DAX measures used:
+
+```DAX
+Rate = AVERAGE(LFS[value_percent])
+NL Youth Unemployment = CALCULATE([Rate], LFS[geography] = "Newfoundland and Labrador", LFS[age_group] = "15 to 24 years", LFS[indicator] = "Unemployment rate")
+Canada Youth Unemployment = CALCULATE([Rate], LFS[geography] = "Canada", LFS[age_group] = "15 to 24 years", LFS[indicator] = "Unemployment rate")
+NL Core Unemployment = CALCULATE([Rate], LFS[geography] = "Newfoundland and Labrador", LFS[age_group] = "25 to 54 years", LFS[indicator] = "Unemployment rate")
+Gap NL vs Canada = [NL Youth Unemployment] - [Canada Youth Unemployment]
+Youth to Core Ratio = DIVIDE([NL Youth Unemployment], [NL Core Unemployment])
+```
+
 ## Why it matters
 
 Progress at the provincial level can hide the fact that young people are being left further behind older workers. For organizations that run youth employment and education programs, this suggests that youth-specific support is still needed even when the overall labour market looks healthy.
@@ -42,4 +59,4 @@ The script rebuilds the two charts in `charts/` and prints the key findings.
 
 ## Tools
 
-Python (pandas, matplotlib)
+Python (pandas, matplotlib), Power BI (Power Query, DAX)
